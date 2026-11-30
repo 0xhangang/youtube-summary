@@ -1,8 +1,65 @@
 {
   "date": "2026-11-30",
   "label": "2026년 11월 30일 월요일",
-  "updatedAt": "2026-11-30T12:05:16+09:00",
+  "updatedAt": "2026-11-30T12:08:52+09:00",
   "summaries": [
+    {
+      "id": "hBkQudcKnqk",
+      "videoId": "hBkQudcKnqk",
+      "url": "https://www.youtube.com/shorts/hBkQudcKnqk",
+      "channel": "코인덕 차트아지",
+      "category": "coin",
+      "categoryLabel": "코인",
+      "title": "알트코인이 힘든 이유 (0:34)",
+      "publishedAt": "2026-11-30T12:00:26+09:00",
+      "duration": 34,
+      "thumbnail": "https://i.ytimg.com/vi/hBkQudcKnqk/hqdefault.jpg",
+      "addedAt": "2026-11-30T12:08:52+09:00",
+      "kind": "video",
+      "channelId": "UCydQdEuqyEl1zZb3bL-GI_w",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "불장에서 알트가 오르는 배수"
+        },
+        {
+          "type": "p",
+          "text": "불장이면 알트들 저점 대비 얼마나 오르냐는 질문을 받았습니다. 제가 **2024년·2025년** 기준으로 알트코인들을 쭉 분석해 봤습니다."
+        },
+        {
+          "type": "p",
+          "text": "그때 **중앙값**이죠. 네 배에서 다섯 배입니다."
+        },
+        {
+          "type": "h",
+          "text": "본전을 가르는 평균 하락 폭"
+        },
+        {
+          "type": "p",
+          "text": "여기서 **마이너스 90%**라는 게 평균치입니다. ==알트는 평균적으로 마이너스 90%까지 빠지니까, 알트를 보유 중이면 본전이 안 온다는 뜻입니다.=="
+        },
+        {
+          "type": "h",
+          "text": "과거 불장과 비교되는 지금의 배수"
+        },
+        {
+          "type": "p",
+          "text": "과거 **2021년** 불장 기준으로는 13배였나? 중앙값이 13배인가 그렇게 되거든요."
+        },
+        {
+          "type": "p",
+          "text": "==이번 알트 불장이 쓰레기였던 이유가 이겁니다. 과거보다 훨씬 덜 갔으니까요.=="
+        },
+        {
+          "type": "h",
+          "text": "본전이 돌아오는 하락의 한계"
+        },
+        {
+          "type": "p",
+          "text": "**마이너스 80%**까지는 비벼볼 수 있는데, 마이너스 80%에서 좀 넘어가서 **90%** 가시면 이제 웬만한 걸로는 본전이 안 옵니다."
+        }
+      ]
+    },
     {
       "id": "T5IbLp5_uDk",
       "videoId": "T5IbLp5_uDk",
