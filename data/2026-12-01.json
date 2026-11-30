@@ -1,7 +1,7 @@
 {
   "date": "2026-12-01",
   "label": "2026년 12월 1일 화요일",
-  "updatedAt": "2026-12-01T08:10:36+09:00",
+  "updatedAt": "2026-12-01T08:11:16+09:00",
   "summaries": [
     {
       "id": "qhdERFGtB3g",
@@ -14,7 +14,7 @@
       "publishedAt": "2026-12-01T08:00:25+09:00",
       "duration": 603,
       "thumbnail": "https://i.ytimg.com/vi/qhdERFGtB3g/hqdefault.jpg",
-      "addedAt": "2026-12-01T08:10:36+09:00",
+      "addedAt": "2026-12-01T08:11:16+09:00",
       "channelId": "UCydQdEuqyEl1zZb3bL-GI_w",
       "blocks": [
         {
@@ -35,7 +35,7 @@
         },
         {
           "type": "h",
-          "text": "과거 불장에서는 정말로 반등했다"
+          "text": "정말로 반등했던 과거 불장"
         },
         {
           "type": "p",
@@ -87,7 +87,7 @@
         },
         {
           "type": "h",
-          "text": "바닥에서 오르는 힘이 줄었다"
+          "text": "바닥 반등 폭의 축소"
         },
         {
           "type": "p",
@@ -107,7 +107,7 @@
         },
         {
           "type": "h",
-          "text": "내 코인이 본전까지 가려면 몇 배"
+          "text": "본전까지 필요한 상승 배수"
         },
         {
           "type": "p",
@@ -147,7 +147,7 @@
         },
         {
           "type": "h",
-          "text": "그래도 오른 코인은 있다"
+          "text": "예외적으로 오른 코인들"
         },
         {
           "type": "p",
@@ -190,7 +190,7 @@
       "publishedAt": "2026-12-01T08:00:01+09:00",
       "duration": 138,
       "thumbnail": "https://i.ytimg.com/vi/E5rUseCJWH0/hqdefault.jpg",
-      "addedAt": "2026-12-01T08:10:36+09:00",
+      "addedAt": "2026-12-01T08:11:16+09:00",
       "kind": "short",
       "channelId": "UC3GwahOt8H2XF6waa6gPGVg",
       "blocks": [
@@ -251,7 +251,7 @@
       "publishedAt": "2026-12-01T07:30:04+09:00",
       "duration": 604,
       "thumbnail": "https://i.ytimg.com/vi/e-j422_8V8c/hqdefault.jpg",
-      "addedAt": "2026-12-01T08:10:36+09:00",
+      "addedAt": "2026-12-01T08:11:16+09:00",
       "channelId": "UCu7TdPmDF93U5CqfzxyRPCw",
       "blocks": [
         {
@@ -316,7 +316,7 @@
         },
         {
           "type": "h",
-          "text": "보유량은 줄고 유입 신호는 늘고"
+          "text": "보유량 감소와 유입 신호 증가"
         },
         {
           "type": "p",
