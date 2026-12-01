@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>안동사랑상품권 판매처 지도 · 52곳</title>
+<meta name="description" content="안동사랑상품권 판매대행점 52곳을 지도에서 한눈에 보고, 네이버 지도·카카오맵으로 바로 길찾기하세요.">
+<meta name="theme-color" content="#1f5f46">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📍</text></svg>">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+<style>
+  :root{
+    --bg:#f6f7f5; --card:#fff; --ink:#1c211d; --muted:#6b756d; --line:#e3e6e2;
+    --accent:#1f5f46; --accent-soft:#e8f1ec;
+    --c-nh:#1f8a4c; --c-ch:#d98324; --c-mg:#2f6fd0; --c-cu:#7b4bb7; --c-sh:#12308f; --c-im:#0f9d8f;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    background:var(--bg); color:var(--ink); -webkit-text-size-adjust:100%;
+  }
+  .app{display:flex; flex-direction:column; height:100vh; height:100dvh; overflow:hidden}
+
+  /* ---------- map ---------- */
+  #map{flex:0 0 46vh; min-height:240px; background:#e9ece7; order:0; z-index:1}
+  @media (min-width:860px){
+    .app{flex-direction:row}
+    #map{order:1; flex:1 1 auto; height:100%}
+    .side{order:0; flex:0 0 400px; width:400px; border-right:1px solid var(--line); box-shadow:2px 0 14px rgba(0,0,0,.05)}
+  }
+
+  /* ---------- side panel ---------- */
+  .side{
+    order:1; flex:1 1 auto; min-height:0; display:flex; flex-direction:column;
+    background:var(--bg);
+  }
+  header{padding:14px 16px 10px; background:linear-gradient(180deg,#fff, #fbfcfa); border-bottom:1px solid var(--line)}
+  h1{margin:0; font-size:19px; letter-spacing:-.03em; font-weight:800; display:flex; align-items:baseline; gap:7px; flex-wrap:wrap}
+  h1 .tag{font-size:11px; font-weight:700; color:var(--accent); background:var(--accent-soft); padding:3px 8px; border-radius:999px; letter-spacing:0}
+  .sub{margin:5px 0 0; font-size:12.5px; color:var(--muted); line-height:1.45}
+
+  .searchrow{display:flex; gap:8px; margin-top:11px}
+  .searchwrap{position:relative; flex:1 1 auto; min-width:0}
+  .searchwrap svg{position:absolute; left:11px; top:50%; transform:translateY(-50%); width:15px; height:15px; color:#98a29a}
+  #q{
+    width:100%; height:42px; border:1px solid var(--line); border-radius:11px; background:#fff;
+    padding:0 11px 0 33px; font-size:14px; color:var(--ink); outline:none; -webkit-appearance:none; appearance:none;
+  }
+  #q:focus{border-color:var(--accent); box-shadow:0 0 0 3px rgba(31,95,70,.12)}
+  #q::-webkit-search-cancel-button{-webkit-appearance:none}
+  .near{
+    flex:0 0 auto; height:42px; padding:0 13px; border-radius:11px; border:1px solid var(--line);
+    background:#fff; color:var(--ink); font-size:13px; font-weight:700; cursor:pointer; white-space:nowrap;
+    display:flex; align-items:center; gap:5px;
+  }
+  .near:active{transform:scale(.98)}
+  .near.on{background:var(--accent); border-color:var(--accent); color:#fff}
+
+  .chips{display:flex; gap:6px; overflow-x:auto; padding:11px 16px 2px; margin:0 -16px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto; border:1px solid var(--line); background:#fff; color:#3c463e; border-radius:999px;
+    padding:7px 12px; font-size:12.5px; font-weight:700; cursor:pointer; display:flex; align-items:center; gap:6px;
+    transition:background .12s, color .12s, border-color .12s;
+  }
+  .chip .n{font-size:11px; color:var(--muted); font-weight:700}
+  .chip .sw{width:8px; height:8px; border-radius:50%; background:var(--c,#c9cfc9)}
+  .chip.on{background:var(--ink); border-color:var(--ink); color:#fff}
+  .chip.on .n{color:rgba(255,255,255,.7)}
+
+  .status{
+    display:none; font-size:12px; color:var(--accent); background:var(--accent-soft);
+    padding:7px 16px; border-bottom:1px solid var(--line);
+  }
+  .status.show{display:block}
+
+  .listhead{
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    padding:10px 16px 8px; font-size:12.5px; color:var(--muted); font-weight:700;
+  }
+  #fitBtn{
+    border:none; background:none; color:var(--accent); font-size:12.5px; font-weight:800;
+    cursor:pointer; padding:4px 2px;
+  }
+  #fitBtn:before{content:"⤢ "}
+  ul#list{list-style:none; margin:0; padding:0 10px 24px; overflow-y:auto; flex:1 1 auto; min-height:0; -webkit-overflow-scrolling:touch}
+  .card{
+    display:flex; gap:10px; align-items:flex-start; background:var(--card); border:1px solid var(--line);
+    border-radius:var(--radius); padding:11px 12px; margin:0 0 7px; cursor:pointer;
+    transition:border-color .12s, box-shadow .12s, transform .06s;
+  }
+  .card:hover{border-color:#c9d4cc; box-shadow:0 2px 10px rgba(0,0,0,.05)}
+  .card:active{transform:scale(.995)}
+  .card.active{border-color:var(--accent); box-shadow:0 0 0 2px rgba(31,95,70,.15)}
+  .dot{flex:0 0 auto; width:11px; height:11px; border-radius:50%; margin-top:5px; background:var(--c); box-shadow:0 0 0 3px color-mix(in srgb, var(--c) 18%, #fff)}
+  .card .info{flex:1 1 auto; min-width:0}
+  .card .name{font-size:14.5px; font-weight:800; letter-spacing:-.02em; line-height:1.35; word-break:keep-all}
+  .card .name b{color:var(--accent)}
+  .card .addr{font-size:12.5px; color:var(--muted); margin-top:3px; line-height:1.4}
+  .card .right{flex:0 0 auto; text-align:right; display:flex; flex-direction:column; align-items:flex-end; gap:5px}
+  .badge{font-size:10.5px; font-weight:800; color:#fff; background:var(--c); padding:2px 7px; border-radius:6px; white-space:nowrap}
+  .dist{font-size:12px; font-weight:800; color:var(--accent); white-space:nowrap}
+  .empty{padding:40px 16px; text-align:center; color:var(--muted); font-size:13.5px; line-height:1.6}
+
+  footer{padding:10px 16px 14px; font-size:11px; color:#8b948d; line-height:1.6; border-top:1px solid var(--line); background:#fff}
+  footer a{color:#8b948d}
+
+  /* ---------- markers ---------- */
+  .pin{background:none; border:none}
+  .pin span{
+    display:block; width:17px; height:17px; border-radius:50%; background:var(--c,#555);
+    border:2.5px solid #fff; box-shadow:0 1px 5px rgba(0,0,0,.4); transition:transform .12s;
+  }
+  .pin.sel span{transform:scale(1.45); box-shadow:0 0 0 3px rgba(31,95,70,.35), 0 1px 6px rgba(0,0,0,.45)}
+  .marker-cluster-small, .marker-cluster-medium, .marker-cluster-large{background:rgba(31,95,70,.18)}
+  .marker-cluster-small div, .marker-cluster-medium div, .marker-cluster-large div{
+    background:var(--accent); color:#fff; font-weight:800; font-size:12px;
+  }
+
+  /* ---------- popup ---------- */
+  .leaflet-popup-content-wrapper{border-radius:12px; box-shadow:0 6px 24px rgba(0,0,0,.18)}
+  .leaflet-popup-content{margin:12px 14px 13px; width:236px !important; line-height:1.4}
+  .pp-name{font-size:14.5px; font-weight:800; letter-spacing:-.02em; display:flex; align-items:center; gap:6px}
+  .pp-name em{font-style:normal; font-size:10px; font-weight:800; color:#fff; background:var(--c); padding:2px 6px; border-radius:5px}
+  .pp-addr{font-size:12px; color:var(--muted); margin-top:5px; word-break:keep-all}
+  .pp-tel{display:inline-block; font-size:12.5px; font-weight:800; color:var(--accent); margin-top:8px; text-decoration:none}
+  .pp-btns{display:flex; gap:6px; margin-top:11px}
+  .pp-btns a{
+    flex:1 1 0; text-align:center; font-size:12.5px; font-weight:800; padding:9px 4px; border-radius:9px;
+    text-decoration:none; color:#fff; white-space:nowrap;
+  }
+  .btn-naver{background:#03c75a}
+  .btn-kakao{background:#fee500; color:#3c1e1e !important}
+  .pp-foot{margin-top:7px; display:flex; justify-content:space-between; gap:6px}
+  .pp-foot a{font-size:11.5px; color:#6b756d; text-decoration:none; font-weight:700}
+  .pp-foot a:hover{color:var(--accent); text-decoration:underline}
+
+  @media (max-width:400px){
+    h1{font-size:17.5px}
+    .sub{font-size:12px}
+    .leaflet-popup-content{width:210px !important}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div id="map" aria-label="안동사랑상품권 판매처 지도"></div>
+
+  <div class="side">
+    <header>
+      <h1>안동사랑상품권 판매처 <span class="tag" id="totalTag">52곳</span></h1>
+      <p class="sub">핀을 누르면 네이버 지도·카카오맵으로 바로 열립니다.</p>
+      <div class="searchrow">
+        <div class="searchwrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="지점명·은행·동 검색 (송현, 태화, 축협)">
+        </div>
+        <button class="near" id="nearBtn" type="button" aria-pressed="false">📍 가까운 순</button>
+      </div>
+      <div class="chips" id="chips" role="tablist" aria-label="기관별 필터"></div>
+    </header>
+
+    <div class="status" id="status"></div>
+
+    <div class="listhead">
+      <span id="count">52곳</span>
+      <button id="fitBtn" type="button">전체 보기</button>
+    </div>
+    <ul id="list"></ul>
+  </div>
+</div>
+
+<footer>
+  판매대행점 정보: 안동시 홈페이지 「판매대행점 조회」 (2026-12-01 확인) · 지도: OpenStreetMap ·
+  영업시간·휴무·발행 한도는 지점별로 다를 수 있으니 방문 전 전화 확인을 권합니다.
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script>
+const POINTS = [{"id":1,"bank":"안동농협","branch":"강남지점","addr":"경북 안동시 강남5길 10","lat":36.550993,"lng":128.735689,"group":"농협","phone":"054-843-0071"},{"id":2,"bank":"안동새마을금고","branch":"강남지점","addr":"경북 안동시 강남5길 36","lat":36.550803,"lng":128.734195,"group":"새마을금고","phone":"054-859-6902"},{"id":3,"bank":"동안동농협","branch":"본점","addr":"경북 안동시 길안면 천지길 43","lat":36.458181,"lng":128.89221,"group":"농협","phone":"054-822-2012"},{"id":4,"bank":"안동농협","branch":"남선지점","addr":"경북 안동시 남선면 구미양지마길 32","lat":36.523805,"lng":128.768133,"group":"농협","phone":"054-822-0131"},{"id":5,"bank":"남안동농협","branch":"남후지점","addr":"경북 안동시 남후면 무릉리 109","lat":36.522129,"lng":128.690233,"group":"농협","phone":"054-859-6034"},{"id":6,"bank":"북안동농협","branch":"녹전지점","addr":"경북 안동시 녹전면 녹전로 712","lat":36.742374,"lng":128.774256,"group":"농협","phone":"054-856-0505"},{"id":7,"bank":"안동와룡농협","branch":"도산지점","addr":"경북 안동시 도산면 청계길 22","lat":36.74823,"lng":128.832898,"group":"농협","phone":"054-856-1011"},{"id":8,"bank":"NH농협은행","branch":"시청출장소","addr":"경북 안동시 퇴계로 115","lat":36.567839,"lng":128.730115,"group":"농협","phone":"054-853-3471"},{"id":9,"bank":"명신새마을금고","branch":"본점","addr":"경북 안동시 퇴계로 130","lat":36.568713,"lng":128.731513,"group":"새마을금고","phone":"054-858-8555"},{"id":10,"bank":"신한은행","branch":"시청출장소","addr":"경북 안동시 퇴계로 115","lat":36.568177,"lng":128.730263,"group":"신한은행","phone":null},{"id":11,"bank":"북안동농협","branch":"본점","addr":"경북 안동시 북후면 북평로 855","lat":36.683264,"lng":128.701415,"group":"농협","phone":"054-859-5771"},{"id":12,"bank":"NH농협은행","branch":"광석동지점","addr":"경북 안동시 서동문로 112","lat":36.566632,"lng":128.724265,"group":"농협","phone":"054-858-7531"},{"id":13,"bank":"안동농협","branch":"서부지점","addr":"경북 안동시 중앙시장2길 52","lat":36.563823,"lng":128.724719,"group":"농협","phone":"054-855-1394"},{"id":14,"bank":"동남새마을금고","branch":"대흥지점","addr":"경북 안동시 중앙시장길 28","lat":36.564729,"lng":128.724757,"group":"새마을금고","phone":"054-855-2780"},{"id":15,"bank":"백암새마을금고","branch":"두레2지점","addr":"경북 안동시 대안로 62","lat":36.565187,"lng":128.719531,"group":"새마을금고","phone":"054-852-4445"},{"id":16,"bank":"중앙새마을금고","branch":"서부지점","addr":"경북 안동시 서동문로 89","lat":36.566899,"lng":128.721768,"group":"새마을금고","phone":"054-854-0832"},{"id":17,"bank":"안동중앙신협","branch":"본점","addr":"경북 안동시 서동문로 126","lat":36.566609,"lng":128.725692,"group":"신협","phone":"054-857-5561"},{"id":18,"bank":"안동봉화축협","branch":"본점","addr":"경북 안동시 제비원로 152","lat":36.565782,"lng":128.72092,"group":"축협","phone":"054-858-8530"},{"id":19,"bank":"안동농협","branch":"서후지점","addr":"경북 안동시 서후면 학가산온천길 373","lat":36.616192,"lng":128.663177,"group":"농협","phone":"054-852-3013"},{"id":20,"bank":"안동농협","branch":"송현지점","addr":"경북 안동시 경동로 360","lat":36.571908,"lng":128.700442,"group":"농협","phone":"054-854-5486"},{"id":21,"bank":"안동봉화축협","branch":"송하지점","addr":"경북 안동시 경동로 220","lat":36.573217,"lng":128.685195,"group":"축협","phone":"054-840-7720"},{"id":22,"bank":"안동봉화축협","branch":"송현지점","addr":"경북 안동시 경북대로 470","lat":36.570461,"lng":128.697634,"group":"축협","phone":"054-857-2961"},{"id":23,"bank":"명신새마을금고","branch":"안기지점","addr":"경북 안동시 제비원로 219-1","lat":36.571643,"lng":128.718764,"group":"새마을금고","phone":"054-855-3240"},{"id":24,"bank":"안동와룡농협","branch":"월곡지점","addr":"경북 안동시 예안면 오리실길 5","lat":36.661284,"lng":128.883992,"group":"농협","phone":"054-822-1540"},{"id":25,"bank":"iM뱅크","branch":"안동지점","addr":"경북 안동시 경북대로 389","lat":36.564136,"lng":128.701116,"group":"iM뱅크","phone":"054-841-0391"},{"id":26,"bank":"안동농협","branch":"옥동지점","addr":"경북 안동시 옥서로 53","lat":36.559037,"lng":128.698032,"group":"농협","phone":"054-842-7711"},{"id":27,"bank":"안동새마을금고","branch":"본점","addr":"경북 안동시 광명로 159","lat":36.56211,"lng":128.700696,"group":"새마을금고","phone":"054-859-3111"},{"id":28,"bank":"중앙새마을금고","branch":"옥동지점","addr":"경북 안동시 옥서로 130","lat":36.565765,"lng":128.696407,"group":"새마을금고","phone":null},{"id":29,"bank":"안동와룡농협","branch":"본점","addr":"경북 안동시 와룡면 퇴계로 835","lat":36.617238,"lng":128.766611,"group":"농협","phone":"054-857-0765"},{"id":30,"bank":"안동농협","branch":"길주지점","addr":"경북 안동시 경동로 975","lat":36.553521,"lng":128.760773,"group":"농협","phone":"054-821-7841"},{"id":31,"bank":"용상새마을금고","branch":"본점","addr":"경북 안동시 경동로 858","lat":36.559877,"lng":128.74999,"group":"새마을금고","phone":"054-821-1505"},{"id":32,"bank":"용상새마을금고","branch":"동부지점","addr":"경북 안동시 관광단지로 82, 1층","lat":36.555558,"lng":128.75629,"group":"새마을금고","phone":"054-821-2627"},{"id":33,"bank":"안동행복신협","branch":"용상지점","addr":"경북 안동시 경동로 861","lat":36.55994,"lng":128.750787,"group":"신협","phone":null},{"id":34,"bank":"남안동농협","branch":"본점","addr":"경북 안동시 일직면 중앙통길 22","lat":36.47458,"lng":128.658552,"group":"농협","phone":"054-858-4281"},{"id":35,"bank":"동안동농협","branch":"임동지점","addr":"경북 안동시 임동면 챗거리길 27","lat":36.567094,"lng":128.918929,"group":"농협","phone":"054-822-5070"},{"id":36,"bank":"동안동농협","branch":"임하지점","addr":"경북 안동시 임하면 충효로 3253","lat":36.524336,"lng":128.830443,"group":"농협","phone":"054-822-9991"},{"id":37,"bank":"NH농협은행","branch":"안동시지부","addr":"경북 안동시 문화광장길 66","lat":36.565841,"lng":128.731802,"group":"농협","phone":null},{"id":38,"bank":"동남새마을금고","branch":"본점","addr":"경북 안동시 대안로 173","lat":36.56423,"lng":128.731735,"group":"새마을금고","phone":"054-857-8880"},{"id":39,"bank":"백암새마을금고","branch":"본점","addr":"경북 안동시 광명로 185","lat":36.563773,"lng":128.703194,"group":"새마을금고","phone":"054-853-3557"},{"id":40,"bank":"중앙새마을금고","branch":"본점","addr":"경북 안동시 서동문로 160-1","lat":36.566396,"lng":128.729589,"group":"새마을금고","phone":"054-854-5651"},{"id":41,"bank":"신한은행","branch":"안동지점","addr":"경북 안동시 중앙로 41","lat":36.565654,"lng":128.731237,"group":"신한은행","phone":"054-857-6691"},{"id":42,"bank":"안동신협","branch":"본점","addr":"경북 안동시 태사2길 48","lat":36.567583,"lng":128.73155,"group":"신협","phone":"054-859-1710"},{"id":43,"bank":"안동행복신협","branch":"본점","addr":"경북 안동시 대안로 133","lat":36.5653,"lng":128.727518,"group":"신협","phone":"054-840-3100"},{"id":44,"bank":"안동농협","branch":"태화지점","addr":"경북 안동시 경동로 526","lat":36.563459,"lng":128.715102,"group":"농협","phone":"054-852-1395"},{"id":45,"bank":"안동봉화축협","branch":"태화지점","addr":"경북 안동시 경동로 453","lat":36.56781,"lng":128.708887,"group":"축협","phone":"054-858-8534"},{"id":46,"bank":"안동농협","branch":"북부지점","addr":"경북 안동시 제비원로 197","lat":36.569604,"lng":128.718419,"group":"농협","phone":"054-854-6443"},{"id":47,"bank":"서안동농협","branch":"본점","addr":"경북 안동시 풍산읍 풍산중앙길 127","lat":36.578819,"lng":128.574708,"group":"농협","phone":"054-858-7101"},{"id":48,"bank":"서안동농협","branch":"신도청지점","addr":"경북 안동시 풍천면 새움3로 69","lat":36.575272,"lng":128.493889,"group":"농협","phone":null},{"id":49,"bank":"서안동농협","branch":"풍천지점","addr":"경북 안동시 풍천면 지풍로 1485","lat":36.556344,"lng":128.508056,"group":"농협","phone":"054-853-2772"},{"id":50,"bank":"경상북도청새마을금고","branch":"본점","addr":"경북 안동시 풍천면 도청대로 455","lat":36.576121,"lng":128.505723,"group":"새마을금고","phone":null},{"id":51,"bank":"풍천신협","branch":"상록지점","addr":"경북 안동시 풍천면 검무로 50","lat":36.57714,"lng":128.497094,"group":"신협","phone":null},{"id":52,"bank":"백암새마을금고","branch":"두레1지점","addr":"경북 안동시 경동로 661","lat":36.563368,"lng":128.730251,"group":"새마을금고","phone":null}];
+
+const COLOR = {
+  '농협':'var(--c-nh)', '축협':'var(--c-ch)', '새마을금고':'var(--c-mg)',
+  '신협':'var(--c-cu)', '신한은행':'var(--c-sh)', 'iM뱅크':'var(--c-im)'
+};
+const GROUP_ORDER = ['전체','농협','축협','새마을금고','신협','신한은행','iM뱅크'];
+const FALLBACK = {lat:36.5738, lng:128.6931, label:'송하동'};   // 사용자 동네 기준
+
+const el = {
+  map: document.getElementById('map'),
+  list: document.getElementById('list'),
+  chips: document.getElementById('chips'),
+  q: document.getElementById('q'),
+  near: document.getElementById('nearBtn'),
+  count: document.getElementById('count'),
+  status: document.getElementById('status'),
+  fit: document.getElementById('fitBtn'),
+  total: document.getElementById('totalTag')
+};
+el.total.textContent = POINTS.length + '곳';
+
+/* ---------- map ---------- */
+const map = L.map('map', {zoomControl:true, scrollWheelZoom:true, attributionControl:true}).setView([36.565, 128.72], 12);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 19, minZoom: 8,
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 기여자'
+}).addTo(map);
+
+const hasCluster = typeof L.markerClusterGroup === 'function';
+const cluster = hasCluster
+  ? L.markerClusterGroup({showCoverageOnHover:false, maxClusterRadius:42, disableClusteringAtZoom:15, spiderfyOnMaxZoom:true})
+  : L.layerGroup();
+map.addLayer(cluster);
+
+const markers = {};
+const state = {group:'전체', q:'', near:false, origin:null, sel:null};
+
+function pinIcon(p, sel){
+  return L.divIcon({
+    className: 'pin' + (sel ? ' sel' : ''),
+    html: '<span style="--c:' + (COLOR[p.group] || '#555') + '"></span>',
+    iconSize: [19,19], iconAnchor: [9.5,9.5], popupAnchor: [0,-11]
+  });
+}
+
+function naverLink(p){ return 'https://map.naver.com/p/search/' + encodeURIComponent(p.bank + ' ' + p.branch + ' 안동'); }
+function kakaoLink(p){ return 'https://map.kakao.com/link/map/' + encodeURIComponent(p.bank + ' ' + p.branch) + ',' + p.lat + ',' + p.lng; }
+function kakaoRoute(p){ return 'https://map.kakao.com/link/to/' + encodeURIComponent(p.bank + ' ' + p.branch) + ',' + p.lat + ',' + p.lng; }
+
+function popupHtml(p){
+  const tel = p.phone ? '<a class="pp-tel" href="tel:' + p.phone.replace(/[^0-9+]/g,'') + '">☎ ' + p.phone + '</a>' : '';
+  return '<div class="pp" style="--c:' + (COLOR[p.group] || '#555') + '">'
+    + '<div class="pp-name">' + p.bank + ' ' + p.branch + ' <em>' + p.group + '</em></div>'
+    + '<div class="pp-addr">' + p.addr + '</div>'
+    + tel
+    + '<div class="pp-btns">'
+      + '<a class="btn-naver" href="' + naverLink(p) + '" target="_blank" rel="noopener">네이버 지도</a>'
+      + '<a class="btn-kakao" href="' + kakaoLink(p) + '" target="_blank" rel="noopener">카카오맵</a>'
+    + '</div>'
+    + '<div class="pp-foot"><a href="' + kakaoRoute(p) + '" target="_blank" rel="noopener">카카오 길찾기 ↗</a>'
+      + '<a href="https://map.naver.com/p/search/' + encodeURIComponent(p.addr) + '" target="_blank" rel="noopener">주소로 검색 ↗</a></div>'
+    + '</div>';
+}
+
+POINTS.forEach(p => {
+  const m = L.marker([p.lat, p.lng], {icon: pinIcon(p, false), title: p.bank + ' ' + p.branch, keyboard: true});
+  m.bindPopup(popupHtml(p), {maxWidth: 280, autoPanPadding: [26, 26]});
+  m.on('click', () => select(p.id, false));
+  markers[p.id] = m;
+});
+cluster.addLayers(Object.values(markers));
+
+function select(id, pan = true){
+  if (state.sel && markers[state.sel]) markers[state.sel].setIcon(pinIcon(POINTS.find(x=>x.id===state.sel), false));
+  state.sel = id;
+  const p = POINTS.find(x => x.id === id);
+  const m = markers[id];
+  m.setIcon(pinIcon(p, true));
+  if (hasCluster && cluster.zoomToShowLayer) { cluster.zoomToShowLayer(m, () => m.openPopup()); }
+  else { if (pan) map.setView([p.lat, p.lng], Math.max(map.getZoom(), 16)); m.openPopup(); }
+  document.querySelectorAll('.card').forEach(c => c.classList.toggle('active', +c.dataset.id === id));
+}
+
+/* ---------- distance ---------- */
+function dist(a, lat, lng){
+  const R = 6371, rad = d => d * Math.PI / 180;
+  const dLat = rad(lat - a.lat), dLng = rad(lng - a.lng);
+  const x = Math.sin(dLat/2)**2 + Math.cos(rad(a.lat)) * Math.cos(rad(lat)) * Math.sin(dLng/2)**2;
+  return 2 * R * Math.asin(Math.sqrt(x));
+}
+function fmtDist(km){
+  return km < 1 ? Math.round(km * 1000) + 'm' : (km < 10 ? km.toFixed(1) : Math.round(km)) + 'km';
+}
+
+/* ---------- chips ---------- */
+function counts(){
+  const c = {'전체': POINTS.length};
+  POINTS.forEach(p => { c[p.group] = (c[p.group] || 0) + 1; });
+  return c;
+}
+function renderChips(){
+  const c = counts();
+  el.chips.innerHTML = GROUP_ORDER.filter(g => g === '전체' || c[g]).map(g => {
+    const col = g === '전체' ? 'var(--accent)' : COLOR[g];
+    return '<button type="button" class="chip' + (state.group === g ? ' on' : '') + '" data-g="' + g + '" role="tab" aria-selected="' + (state.group===g) + '">'
+      + '<span class="sw" style="--c:' + col + '"></span>' + g + ' <span class="n">' + (c[g]||0) + '</span></button>';
+  }).join('');
+  el.chips.querySelectorAll('.chip').forEach(b => b.onclick = () => {
+    state.group = b.dataset.g; renderChips(); renderList(); renderMarkers();
+  });
+}
+
+/* ---------- list ---------- */
+function visiblePoints(){
+  const q = state.q.trim().toLowerCase().replace(/\s+/g,'');
+  let arr = POINTS.filter(p => (state.group === '전체' || p.group === state.group));
+  if (q) arr = arr.filter(p => (p.bank + p.branch + p.addr + p.group).toLowerCase().replace(/\s+/g,'').includes(q));
+  if (state.near && state.origin){
+    arr = arr.map(p => ({p, d: dist(state.origin, p.lat, p.lng)})).sort((a,b) => a.d - b.d);
+  } else {
+    arr = arr.map(p => ({p, d: state.origin ? dist(state.origin, p.lat, p.lng) : null})).sort((a,b) => a.p.id - b.p.id);
+  }
+  return arr;
+}
+function renderList(){
+  const arr = visiblePoints();
+  el.count.textContent = arr.length ? (arr.length === POINTS.length ? POINTS.length + '곳 전체' : arr.length + '곳') : '결과 없음';
+  if (!arr.length){
+    el.list.innerHTML = '<li class="empty">조건에 맞는 판매처가 없습니다.<br>검색어나 기관 필터를 바꿔 보세요.</li>';
+    return;
+  }
+  el.list.innerHTML = arr.map(({p, d}) => {
+    const showD = state.near && d != null;
+    return '<li class="card' + (state.sel === p.id ? ' active' : '') + '" data-id="' + p.id + '" tabindex="0" role="button">'
+      + '<span class="dot" style="--c:' + (COLOR[p.group]||'#777') + '"></span>'
+      + '<div class="info"><div class="name">' + p.bank + ' <b>' + p.branch + '</b></div>'
+      + '<div class="addr">' + p.addr + '</div></div>'
+      + '<div class="right"><span class="badge" style="--c:' + (COLOR[p.group]||'#777') + '">' + p.group + '</span>'
+      + (showD ? '<span class="dist">' + fmtDist(d) + '</span>' : '') + '</div></li>';
+  }).join('');
+  el.list.querySelectorAll('.card').forEach(c => {
+    const go = () => { select(+c.dataset.id); if (window.innerWidth < 860) el.map.scrollIntoView({behavior:'smooth', block:'start'}); };
+    c.onclick = go;
+    c.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
+  });
+}
+function renderMarkers(){
+  const ids = visiblePoints().map(x => x.p.id);
+  const layers = ids.map(i => markers[i]);
+  cluster.clearLayers();
+  cluster.addLayers(layers);
+  if (!ids.length) return;
+  const b = L.latLngBounds(layers.map(m => m.getLatLng()));
+  map.fitBounds(b, {padding:[34,34], maxZoom: state.q || state.group !== '전체' ? 16 : 12});
+}
+
+/* ---------- near mode ---------- */
+function setStatus(msg, show){
+  el.status.textContent = msg || '';
+  el.status.classList.toggle('show', !!show);
+}
+el.near.onclick = () => {
+  if (state.near){
+    state.near = false; state.origin = null;
+    el.near.classList.remove('on'); el.near.setAttribute('aria-pressed','false'); el.near.textContent = '📍 가까운 순';
+    setStatus('', false); renderList(); return;
+  }
+  el.near.textContent = '📍 위치 확인 중…';
+  const done = (lat, lng, label, msg) => {
+    state.near = true; state.origin = {lat, lng};
+    el.near.classList.add('on'); el.near.setAttribute('aria-pressed','true'); el.near.textContent = '📍 가까운 순 ✓';
+    setStatus(msg + ' 가까운 순으로 정렬했습니다.', true);
+    renderList();
+    if (label) map.setView([lat, lng], 13);
+  };
+  if (!navigator.geolocation){ done(FALLBACK.lat, FALLBACK.lng, false, FALLBACK.label + ' 기준'); return; }
+  navigator.geolocation.getCurrentPosition(
+    pos => done(pos.coords.latitude, pos.coords.longitude, true, '현재 위치 기준'),
+    () => done(FALLBACK.lat, FALLBACK.lng, false, '위치 권한이 없어 ' + FALLBACK.label + ' 기준'),
+    {timeout: 8000, maximumAge: 60000, enableHighAccuracy: false}
+  );
+};
+
+/* ---------- search / fit ---------- */
+let t;
+el.q.oninput = e => {
+  clearTimeout(t);
+  t = setTimeout(() => { state.q = e.target.value; renderList(); renderMarkers(); }, 120);
+};
+el.fit.onclick = () => renderMarkers();
+
+renderChips(); renderList(); renderMarkers();
+setTimeout(() => map.invalidateSize(), 250);
+window.addEventListener('orientationchange', () => setTimeout(() => map.invalidateSize(), 300));
+</script>
+</body>
+</html>
