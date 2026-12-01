@@ -209,7 +209,7 @@ const el = {
 el.total.textContent = POINTS.length + '곳';
 
 /* ---------- map ---------- */
-const map = L.map('map', {zoomControl:true, scrollWheelZoom:true, attributionControl:true}).setView([36.5645, 128.7235], 13);
+const map = L.map('map', {zoomControl:true, scrollWheelZoom:true, attributionControl:true}).setView([36.5665, 128.7255], 14);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
   maxZoom: 19, minZoom: 8,
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 기여자'
@@ -217,7 +217,7 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
 
 const hasCluster = typeof L.markerClusterGroup === 'function';
 const cluster = hasCluster
-  ? L.markerClusterGroup({showCoverageOnHover:false, maxClusterRadius:42, disableClusteringAtZoom:15, spiderfyOnMaxZoom:true})
+  ? L.markerClusterGroup({showCoverageOnHover:false, maxClusterRadius:42, disableClusteringAtZoom:16, spiderfyOnMaxZoom:true})
   : L.layerGroup();
 map.addLayer(cluster);
 
