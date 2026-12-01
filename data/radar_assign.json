@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T01:54:02+09:00",
+  "updatedAt": "2026-12-01T10:32:00+09:00",
   "schedule": {
     "satoshi": ":00",
     "vitalik": ":05"
@@ -157,7 +157,8 @@
   ],
   "satoshi": [
     {
-      "name": "KB여의도5번출구",
+      "name": "KB여의도5번출구 (환율똑톡)",
+      "playlistId": "PLaMnbuF5PiB7jShvwYMq8WxaOae3hPDzG",
       "channelId": "UCBWHo1UKcRRf2X075Hg-zSQ"
     },
     {

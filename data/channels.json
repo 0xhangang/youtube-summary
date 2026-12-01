@@ -275,7 +275,7 @@
     "avatar": "https://yt3.googleusercontent.com/qyzM0lzN-j5wzaIkdAWaEsO4kvLS5DtgvorBeIPWKsnKZE62u2XDel2pI9hiAxP6iBDIxys-DOE=s900-c-k-c0x00ffffff-no-rj"
   },
   "KB여의도5번출구": {
-    "watched": true,
+    "watched": false,
     "url": "https://www.youtube.com/channel/UCBWHo1UKcRRf2X075Hg-zSQ",
     "avatar": "https://yt3.googleusercontent.com/6jD83h6LAPqYyu-sqwbedEmfXIPeP4wXjH6j9sz0SI5RqcgCxy0_Q2sqdneg_vRsU0IoRZim1Q=s900-c-k-c0x00ffffff-no-rj"
   },
@@ -511,5 +511,11 @@
     "avatar": "https://yt3.googleusercontent.com/tOgUYIMuabphsiI5_-FdfM-uvqyQumcsOFbsw_9vNh5NYYl4Vl2KQzwKlXcExz7eUyR9Q3SVsA=s900-c-k-c0x00ffffff-no-rj",
     "url": "https://www.youtube.com/channel/UCx-E_i7Nrl9XyuyfSddiCjg",
     "watched": false
+  },
+  "KB여의도5번출구 (환율똑톡)": {
+    "watched": true,
+    "url": "https://www.youtube.com/playlist?list=PLaMnbuF5PiB7jShvwYMq8WxaOae3hPDzG",
+    "playlistId": "PLaMnbuF5PiB7jShvwYMq8WxaOae3hPDzG",
+    "avatar": "https://yt3.googleusercontent.com/6jD83h6LAPqYyu-sqwbedEmfXIPeP4wXjH6j9sz0SI5RqcgCxy0_Q2sqdneg_vRsU0IoRZim1Q=s900-c-k-c0x00ffffff-no-rj"
   }
 }
