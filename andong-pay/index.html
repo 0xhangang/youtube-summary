@@ -140,6 +140,10 @@
     .app #map{order:2; flex:1 1 auto; height:100%; min-height:0; border-left:1px solid var(--line)}
     .app .side{order:1; flex:0 0 400px; width:400px; border-right:none; box-shadow:2px 0 14px rgba(0,0,0,.05)}
   }
+  @media (max-width:859px){
+    #map{flex:0 0 42vh}
+    footer{font-size:10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:8px 16px}
+  }
   @media (max-width:400px){
     h1{font-size:17.5px}
     .sub{font-size:12px}
@@ -205,7 +209,7 @@ const el = {
 el.total.textContent = POINTS.length + '곳';
 
 /* ---------- map ---------- */
-const map = L.map('map', {zoomControl:true, scrollWheelZoom:true, attributionControl:true}).setView([36.565, 128.72], 12);
+const map = L.map('map', {zoomControl:true, scrollWheelZoom:true, attributionControl:true}).setView([36.5645, 128.7235], 13);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
   maxZoom: 19, minZoom: 8,
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 기여자'
@@ -329,14 +333,14 @@ function renderList(){
     c.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
   });
 }
-function renderMarkers(){
+function renderMarkers(fit = true){
   const ids = visiblePoints().map(x => x.p.id);
   const layers = ids.map(i => markers[i]);
   cluster.clearLayers();
   cluster.addLayers(layers);
-  if (!ids.length) return;
+  if (!ids.length || !fit) return;
   const b = L.latLngBounds(layers.map(m => m.getLatLng()));
-  map.fitBounds(b, {padding:[34,34], maxZoom: state.q || state.group !== '전체' ? 16 : 12});
+  map.fitBounds(b, {padding:[34,34], maxZoom: state.q || state.group !== '전체' ? 16 : 13});
 }
 
 /* ---------- near mode ---------- */
@@ -374,7 +378,7 @@ el.q.oninput = e => {
 };
 el.fit.onclick = () => renderMarkers();
 
-renderChips(); renderList(); renderMarkers();
+renderChips(); renderList(); renderMarkers(false);
 setTimeout(() => map.invalidateSize(), 250);
 window.addEventListener('orientationchange', () => setTimeout(() => map.invalidateSize(), 300));
 </script>
