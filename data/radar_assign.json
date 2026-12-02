@@ -1,22 +1,14 @@
 {
-  "updatedAt": "2026-12-01T10:32:00+09:00",
+  "updatedAt": "2026-12-02T19:36:00+09:00",
   "schedule": {
     "satoshi": ":00",
     "vitalik": ":05"
   },
-  "note": "자동 요약 레이더 채널 배정표. 정본 채널 메타는 data/channels.json. 규칙은 RULES.md. 새 채널은 채널 수가 적은 쪽에 5:5로 배정하며(현재 36/36이라 신규는 vitalik 우선), 단발 링크 요약·소규모 신규 채널도 vitalik 우선. 양쪽 모두 푸시 직전 git pull --rebase. 실행 시각을 00분/05분으로 엇갈려 동시 푸시 충돌·Pages 빌드 취소를 막는다. @satoshi는 담당 36개에 더해 내 재생목록 'AI 요약'(PLTWv3pgJUx9o) 감시를 함께 맡는다.",
+  "note": "자동 요약 레이더 채널 배정표. 정본 채널 메타는 data/channels.json. 규칙은 RULES.md. 2026-12-02 글자 수(출력 분량) 실측 29:71 편중을 풀어 사토시 40개+재생목록 / 비탈릭 33개로 재분배했다(분량 약 5:5). 이후 새 채널은 채널 수가 적은 쪽에 5:5로 배정하며(현재 사토시 40·비탈릭 33이라 신규는 vitalik 우선), 단발 링크 요약·소규모 신규 채널도 vitalik 우선. 양쪽 모두 푸시 직전 git pull --rebase. 실행 시각을 00분/05분으로 엇갈려 동시 푸시 충돌·Pages 빌드 취소를 막는다. @satoshi는 담당 40개에 더해 내 재생목록 'AI 요약'(PLTWv3pgJUx9o) 감시를 함께 맡는다.",
   "vitalik": [
-    {
-      "name": "미국 주식 채널 - 에디 Eddie",
-      "channelId": "UCMupe3fvv1-Hi3SRxZzSsTw"
-    },
     {
       "name": "내일은 투자왕 - 김단테",
       "channelId": "UCKTMvIu9a4VGSrpWy-8bUrQ"
-    },
-    {
-      "name": "코인덕 차트아지",
-      "channelId": "UCydQdEuqyEl1zZb3bL-GI_w"
     },
     {
       "name": "3년후 연구소",
@@ -59,10 +51,6 @@
       "channelId": "UC3GwahOt8H2XF6waa6gPGVg"
     },
     {
-      "name": "불장TV, 퍼즈 (ppause)",
-      "channelId": "UC2iTeBq1P151zPPuENMBq-g"
-    },
-    {
       "name": "토미의 트레이딩TV",
       "channelId": "UC6nkHbnWIrpaDBHXQ_1aiIA"
     },
@@ -93,10 +81,6 @@
     {
       "name": "김봉찬의 비트코인 트레이딩룸",
       "channelId": "UCr6yFj3SEFo7MfElCIyfzbA"
-    },
-    {
-      "name": "30대 우영이의 일기",
-      "channelId": "UCJ_YHwzq8dJ-qxl2fDfRtBQ"
     },
     {
       "name": "코하남",
@@ -300,6 +284,22 @@
     {
       "name": "홍장원의 불앤베어",
       "channelId": "UCPTy0BNqiv-0SdAvFgrXvXg"
+    },
+    {
+      "name": "미국 주식 채널 - 에디 Eddie",
+      "channelId": "UCMupe3fvv1-Hi3SRxZzSsTw"
+    },
+    {
+      "name": "코인덕 차트아지",
+      "channelId": "UCydQdEuqyEl1zZb3bL-GI_w"
+    },
+    {
+      "name": "불장TV, 퍼즈 (ppause)",
+      "channelId": "UC2iTeBq1P151zPPuENMBq-g"
+    },
+    {
+      "name": "30대 우영이의 일기",
+      "channelId": "UCJ_YHwzq8dJ-qxl2fDfRtBQ"
     }
   ]
 }
