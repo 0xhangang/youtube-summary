@@ -1,7 +1,7 @@
 {
   "date": "2026-12-02",
   "label": "2026년 12월 2일 수요일",
-  "updatedAt": "2026-12-02T16:11:06+09:00",
+  "updatedAt": "2026-12-02T16:12:09+09:00",
   "summaries": [
     {
       "id": "oPTI93fgW9A",
@@ -14,7 +14,7 @@
       "publishedAt": "2026-12-02T15:41:35+09:00",
       "duration": 61,
       "thumbnail": "https://i.ytimg.com/vi/oPTI93fgW9A/hqdefault.jpg",
-      "addedAt": "2026-12-02T16:11:06+09:00",
+      "addedAt": "2026-12-02T16:12:09+09:00",
       "channelId": "UCuHUaZo43N9PgOCjs3Hg2Uw",
       "blocks": [
         {
@@ -27,7 +27,7 @@
         },
         {
           "type": "h",
-          "text": "장밋빛 전망이 안 나올 가능성 99%"
+          "text": "장밋빛 전망이 안 나올 가능성"
         },
         {
           "type": "p",
@@ -39,7 +39,7 @@
         },
         {
           "type": "h",
-          "text": "2019년이 보여준 주가의 선행성"
+          "text": "과거 사이클이 보여준 주가의 선행성"
         },
         {
           "type": "p",
