@@ -1,8 +1,21 @@
 {
   "date": "2026-12-05",
   "label": "2026년 12월 5일 토요일",
-  "updatedAt": "2026-12-05T11:06:13+09:00",
+  "updatedAt": "2026-12-05T13:06:27+09:00",
   "summaries": [
+    {
+      "id": "GxONJbyGBWc",
+      "videoId": "GxONJbyGBWc",
+      "url": "https://www.youtube.com/watch?v=GxONJbyGBWc",
+      "channel": "더리브스",
+      "category": "politics",
+      "categoryLabel": "정치",
+      "title": "슨황 형...",
+      "publishedAt": "2026-12-05T12:00:03+09:00",
+      "thumbnail": "https://i.ytimg.com/vi/GxONJbyGBWc/hqdefault.jpg",
+      "addedAt": "2026-12-05T13:06:27+09:00",
+      "blocks": []
+    },
     {
       "id": "6xY0CYblZBA",
       "videoId": "6xY0CYblZBA",
@@ -849,6 +862,19 @@
           "text": "앞으로도 여러분들에게 도움이 될 AI와 증시 관련 이야기를 꾸준히 하도록 하겠습니다. 구독과 좋아요, 알림 설정 부탁드리고요, 여러분들 주말 잘 보내시기 바랍니다. 그럼 저는 또 돌아오도록 하겠습니다. 감사합니다."
         }
       ]
+    },
+    {
+      "id": "zNd-6DgDjJU",
+      "videoId": "zNd-6DgDjJU",
+      "url": "https://www.youtube.com/watch?v=zNd-6DgDjJU",
+      "channel": "강은호",
+      "category": "coin",
+      "categoryLabel": "코인",
+      "title": "강은호 새벽Live) 비트코인 초비상",
+      "publishedAt": "2026-12-05T02:58:17+09:00",
+      "thumbnail": "https://i.ytimg.com/vi/zNd-6DgDjJU/hqdefault.jpg",
+      "addedAt": "2026-12-05T13:06:27+09:00",
+      "blocks": []
     },
     {
       "id": "Q60JCzhgIZQ",
