@@ -4,7 +4,7 @@
 규칙이 바뀌면 양쪽 비서에게 길게 설명하지 말고 **이 파일 하나만 고칩니다.** 채널 담당 배정은 [`data/radar_assign.json`](data/radar_assign.json), 채널 원본 메타(아바타·URL·감시 여부)는 [`data/channels.json`](data/channels.json), 자동 백업(Failover) 상태는 [`data/failover.json`](data/failover.json)이 기준입니다.
 
 - 사이트: https://0xhangang.github.io/youtube-summary/
-- 최종 갱신: 2026-12-04
+- 최종 갱신: 2026-12-05
 - 구조: 빌드 없음 — `index.html` + `assets/` + `data/*.json` + `s/*.html` (`.nojekyll`)
 
 ---
@@ -159,6 +159,13 @@
 
 - **푸시 직전에 항상 `git pull --rebase`를 먼저 실행한다.** 두 계정이 같은 저장소에 쓰기 때문이다.
 - **푸시 전에 §2-1의 자가 검증(3인칭 보고체 0문장·압축본 아님)을 통과한다.** 확인 없이 올린 요약은 곧바로 재작성 대상이다.
+- **`add_summaries.py` 실행 직후·푸시 전에 `blocks` 스키마를 검사한다 (2026-12-05 보강).** 적재된 각 요약의 `blocks` 배열이 **비어 있지 않은지**(`blocks: []` 금지)와 각 항목이 표준 스키마 `{"type": "h"|"p", "text": "..."}`인지 확인한다. 스크립트는 `type`이 없는 블록을 경고 없이 버리므로, `{"heading": ..., "paragraphs": [...]}` 같은 다른 스키마로 쓰면 본문이 통째로 사라진 빈 카드가 그대로 올라간다(2026-12-05 `c37658a`·`47caaca`로 빈 본문 2편 푸시 → `e970f8c`에서 `h`/`p`로 복구).
+
+  ```bash
+  python3 -c "import json,sys; d=json.load(open('data/YYYY-MM-DD.json')); bad=[s['videoId'] for s in d['summaries'] if not s.get('blocks')]; print('빈 본문:', bad or '없음'); sys.exit(1 if bad else 0)"
+  ```
+
+  비어 있거나 스키마가 어긋났으면 푸시하지 말고 JSON을 표준 스키마로 고쳐 `add_summaries.py --replace`로 다시 넣은 뒤 검사를 통과시킨다.
 - 푸시가 거부되면 `git pull --rebase` 후 다시 시도한다.
 - 요약 JSON 작성 → `add_summaries.py` → 커밋 → 푸시는 **한 번의 셸 호출로 묶는다.** `/tmp` 파일이 다음 호출까지 남지 않을 수 있다.
 
