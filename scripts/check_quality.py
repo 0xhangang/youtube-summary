@@ -22,7 +22,8 @@ ERROR (푸시 금지)
     2. 빈 텍스트 — h·p의 text가 비었거나 공백뿐
     3. 소제목 구조 — h 0개, h 연속, 마지막 블록이 h, 레거시 블록(ul·ol·callout·시각화) 사용
        (첫 블록이 h가 아닌 경우는 도입 문단일 수 있어 기본은 경고. --strict-first-h면 ERROR)
-    4. 소제목 형식 — 양옆 공백 대시(—·–·-), 서술형 어미(다·요·습니다·합니다), 마침표 끝, 45자 초과
+    4. 소제목 형식 — 양옆 공백 대시(—·–·-), 서술형 어미(다·요·습니다·합니다), 마침표 끝
+       (글자 수는 RULES §2-3이 제한을 두지 않으므로 45자 초과는 WARN으로만 센다)
     5. 마크업 짝 — `**` 홀수, `==` 홀수, `==...==` 안 `==` 중첩, 원시 `<mark` 태그, `<strong>` 불균형
     6. 날짜 중복 — 같은 videoId가 두 날짜 파일 이상에 존재
     7. 분류 — category가 영문 소문자 슬러그가 아님, categoryLabel에 `·`·`,`
@@ -82,8 +83,8 @@ THIRD_PERSON_NOTE = ("※ 판단 기준: 요약자가 화자를 바깥에서 서
 
 ERROR_LABELS = ("블록 스키마", "빈 텍스트", "소제목 구조", "소제목 형식",
                 "마크업 짝", "날짜 중복", "분류", "addedAt")
-WARN_LABELS = ("3인칭 의심", "첫 소제목 전 도입 문단", "옛 글 소제목/구조",
-               "옛 글 본문", "채널 미등록")
+WARN_LABELS = ("3인칭 의심", "첫 소제목 전 도입 문단", "소제목 길이(권장)",
+               "옛 글 소제목/구조", "옛 글 본문", "채널 미등록")
 
 MAX_LIST = 10  # 항목별로 보여 줄 위반 건수 상한
 
@@ -240,6 +241,7 @@ def check_summary(rep, date_str, summary, in_new_scope, channel_keys, strict_fir
     legacy = [t for t in types if t in LEGACY_BLOCK_TYPES]
     if legacy:
         struct.append("레거시 블록 사용(%s)" % ", ".join(sorted(set(legacy))))
+    head_long = []
     for b, t in zip(blocks, types):
         if t == "h" and isinstance(b, dict):
             text = b.get("text") if isinstance(b.get("text"), str) else ""
@@ -251,7 +253,11 @@ def check_summary(rep, date_str, summary, in_new_scope, channel_keys, strict_fir
             if HEAD_PERIOD.search(t2):
                 head.append("소제목이 마침표로 끝남: %r" % t2[:60])
             if len(t2) > HEAD_MAX_LEN:
-                head.append("소제목 %d자(45자 초과): %r" % (len(t2), t2[:60]))
+                # 글자 수 제한은 RULES §2-3이 "두지 않는다"고 한 항목이라 ERROR가 아니라 권장 경고다.
+                head_long.append("소제목 %d자(45자 초과): %r" % (len(t2), t2[:60]))
+
+    for d in head_long:
+        rep.warn("소제목 길이(권장)", where, d)
 
     if in_new_scope:
         for d in struct:
