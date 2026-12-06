@@ -4,7 +4,7 @@
 규칙이 바뀌면 양쪽 비서에게 길게 설명하지 말고 **이 파일 하나만 고칩니다.** 채널 담당 배정은 [`data/radar_assign.json`](data/radar_assign.json), 채널 원본 메타(아바타·URL·감시 여부)는 [`data/channels.json`](data/channels.json), 자동 백업(Failover) 상태는 [`data/failover.json`](data/failover.json)이 기준입니다.
 
 - 사이트: https://0xhangang.github.io/youtube-summary/
-- 최종 갱신: 2026-12-05
+- 최종 갱신: 2026-12-07
 - 구조: 빌드 없음 — `index.html` + `assets/` + `data/*.json` + `s/*.html` (`.nojekyll`)
 
 ---
@@ -166,6 +166,13 @@
   ```
 
   비어 있거나 스키마가 어긋났으면 푸시하지 말고 JSON을 표준 스키마로 고쳐 `add_summaries.py --replace`로 다시 넣은 뒤 검사를 통과시킨다.
+- **`h` 블록 누락 검사 (2026-12-07 보강).** `blocks`가 비어 있지 않아도 소제목(`h`)이 **0개**면 문단 구분 효과가 사라진다. 소제목을 `p`로 저장하면 `section-title` 스타일을 못 받고 본문 문단으로 그려져 글이 한 덩어리로 보인다(2026-12-06 22:05~12-07 00:05 사토시 6편 실수). 새 요약은 **소제목 2개 이상, 각 소제목 아래 문단 1개 이상** 구조를 지키고, 푸시 전 아래 검사를 통과해야 한다.
+
+  ```bash
+  python3 -c "import json,sys,glob;f=sorted(glob.glob('data/20??-??-??.json'))[-1];d=json.load(open(f));bad=[s['videoId'] for s in d['summaries'] if sum(1 for b in s.get('blocks',[]) if b.get('type')=='h')==0];print('h 없는 요약:',bad or '없음');sys.exit(1 if bad else 0)"
+  ```
+
+  결손이면 푸시하지 말고 소제목으로 의도한 블록을 `h`로 바꿔 `add_summaries.py --replace`로 다시 넣은 뒤 통과시킨다. 본문 문장은 바꾸지 않는다.
 - 푸시가 거부되면 `git pull --rebase` 후 다시 시도한다.
 - 요약 JSON 작성 → `add_summaries.py` → 커밋 → 푸시는 **한 번의 셸 호출로 묶는다.** `/tmp` 파일이 다음 호출까지 남지 않을 수 있다.
 
