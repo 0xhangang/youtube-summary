@@ -179,6 +179,8 @@ def text_to_blocks(text):
 VIZ_TONES = ("accent", "red", "blue", "amber", "green", "violet")
 VIZ_BLOCK_TYPES = ("flow", "bars", "compare", "donut", "levels", "timeline",
                    "stats", "table", "svg")
+TEXT_BLOCK_TYPES = ("h", "p", "ul", "ol", "callout")
+ALL_BLOCK_TYPES = TEXT_BLOCK_TYPES + VIZ_BLOCK_TYPES
 
 
 def _s(v):
@@ -252,7 +254,7 @@ def norm_duration(v):
     return None
 
 
-def normalize(item, date_str, stamp):
+def normalize(item, date_str, stamp, replacing=False):
     vid = (item.get("videoId") or item.get("id") or "").strip()
     if not vid:
         raise ValueError("videoId가 없는 요약: %r" % item.get("title"))
@@ -284,8 +286,20 @@ def normalize(item, date_str, stamp):
     if not blocks:
         raise ValueError("본문이 없는 요약: %r" % item.get("title"))
     clean = []
-    for b in blocks:
-        t = (b or {}).get("type") or "p"
+    for idx, b in enumerate(blocks, 1):
+        # type이 없거나 모르는 값이면 조용히 'p'로 떨어뜨리지 않는다 — 2026-12-06 사토시가
+        # 블록 키를 "t"로 써서 h가 전부 p가 된 사고(§4-3 h 블록 누락 검사)의 입구를 막는다.
+        if not isinstance(b, dict):
+            raise ValueError("%s 블록 %d: 블록이 객체가 아님(%r) — {\"type\": \"h\"|\"p\", \"text\": ...} 형식이어야 합니다"
+                             % (vid, idx, b))
+        raw_type = b.get("type")
+        if raw_type is None or not str(raw_type).strip():
+            raise ValueError("%s 블록 %d: type 없음(키: %s) — 'h'/'p'로 지정해야 합니다"
+                             % (vid, idx, sorted(b.keys())))
+        t = str(raw_type).strip()
+        if t not in ALL_BLOCK_TYPES:
+            raise ValueError("%s 블록 %d: 알 수 없는 type %r(키: %s) — 'h'/'p'로 지정해야 합니다"
+                             % (vid, idx, t, sorted(b.keys())))
         if t in ("ul", "ol"):
             items = [str(x) for x in (b.get("items") or []) if str(x).strip()]
             if items:
@@ -487,10 +501,15 @@ def normalize(item, date_str, stamp):
                 if caption:
                     nb["caption"] = caption
                 clean.append(nb)
+    if not clean:
+        raise ValueError("본문 블록이 모두 비어 있음: %r" % item.get("title"))
+    if len(clean) >= 2 and not any(b.get("type") == "h" for b in clean):
+        msg = ("%s: 소제목(h) 블록 0개 — 블록 %d개가 한 덩어리 문단으로 그려진다. "
+               "소제목으로 의도한 블록의 type을 'h'로 지정해야 한다" % (vid, len(clean)))
+        if replacing:
+            print("경고: " + msg, file=sys.stderr)
         else:
-            txt = str(b.get("text") or "").strip()
-            if txt:
-                clean.append({"type": "p", "text": txt})
+            raise ValueError(msg)
     s["blocks"] = clean
     return s
 
@@ -643,23 +662,28 @@ def main():
     have = {s.get("videoId") or s.get("id") for s in sums}
 
     added, skipped, replaced = 0, 0, 0
-    for item in items:
-        s = normalize(item, date_str, stamp)
-        vid = s["videoId"]
-        if vid in have:
-            if args.replace:
+    try:
+        for item in items:
+            raw_vid = (item.get("videoId") or item.get("id") or "").strip()
+            if raw_vid and raw_vid in have and not args.replace:
+                skipped += 1
+                print("건너뜀(이미 있음): %s %s" % (raw_vid, (item.get("title") or "").strip()), file=sys.stderr)
+                continue
+            replacing = bool(raw_vid) and raw_vid in have
+            s = normalize(item, date_str, stamp, replacing=replacing)
+            vid = s["videoId"]
+            if replacing:
                 for i, old in enumerate(sums):
                     if (old.get("videoId") or old.get("id")) == vid:
                         sums[i] = s
                         break
                 replaced += 1
-            else:
-                skipped += 1
-                print("건너뜀(이미 있음): %s %s" % (vid, s["title"]), file=sys.stderr)
-            continue
-        sums.append(s)
-        have.add(vid)
-        added += 1
+                continue
+            sums.append(s)
+            have.add(vid)
+            added += 1
+    except ValueError as e:
+        raise SystemExit("오류: %s" % e)
 
     doc["updatedAt"] = stamp
     sums.sort(key=lambda x: x.get("publishedAt") or x.get("addedAt") or "", reverse=True)

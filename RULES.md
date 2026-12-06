@@ -172,7 +172,7 @@
   python3 -c "import json,sys,glob;f=sorted(glob.glob('data/20??-??-??.json'))[-1];d=json.load(open(f));bad=[s['videoId'] for s in d['summaries'] if sum(1 for b in s.get('blocks',[]) if b.get('type')=='h')==0];print('h 없는 요약:',bad or '없음');sys.exit(1 if bad else 0)"
   ```
 
-  결손이면 푸시하지 말고 소제목으로 의도한 블록을 `h`로 바꿔 `add_summaries.py --replace`로 다시 넣은 뒤 통과시킨다. 본문 문장은 바꾸지 않는다.
+  결손이면 푸시하지 말고 소제목으로 의도한 블록을 `h`로 바꿔 `add_summaries.py --replace`로 다시 넣은 뒤 통과시킨다. 본문 문장은 바꾸지 않는다. `add_summaries.py`가 `type` 없는 블록을 에러로 막으므로, 스크립트를 고칠 때 이 검사를 약화하지 않는다.
 - 푸시가 거부되면 `git pull --rebase` 후 다시 시도한다.
 - 요약 JSON 작성 → `add_summaries.py` → 커밋 → 푸시는 **한 번의 셸 호출로 묶는다.** `/tmp` 파일이 다음 호출까지 남지 않을 수 있다.
 
