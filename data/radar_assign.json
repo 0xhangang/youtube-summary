@@ -1,18 +1,14 @@
 {
-  "updatedAt": "2026-12-02T19:36:00+09:00",
+  "updatedAt": "2026-12-10T23:30:00+09:00",
   "schedule": {
     "satoshi": ":00",
     "vitalik": ":05"
   },
-  "note": "자동 요약 레이더 채널 배정표. 정본 채널 메타는 data/channels.json. 규칙은 RULES.md. 2026-12-02 글자 수(출력 분량) 실측 29:71 편중을 풀어 사토시 40개+재생목록 / 비탈릭 33개로 재분배했다(분량 약 5:5). 이후 새 채널은 채널 수가 적은 쪽에 5:5로 배정하며(현재 사토시 40·비탈릭 33이라 신규는 vitalik 우선), 단발 링크 요약·소규모 신규 채널도 vitalik 우선. 양쪽 모두 푸시 직전 git pull --rebase. 실행 시각을 00분/05분으로 엇갈려 동시 푸시 충돌·Pages 빌드 취소를 막는다. @satoshi는 담당 40개에 더해 내 재생목록 'AI 요약'(PLTWv3pgJUx9o) 감시를 함께 맡는다.",
+  "note": "자동 요약 레이더 채널 배정표. 정본 채널 메타는 data/channels.json. 규칙은 RULES.md. 2026-12-02 글자 수(출력 분량) 실측 29:71 편중을 풀어 사토시 40개+재생목록 / 비탈릭 33개로 재분배했다(분량 약 5:5). 2026-12-10 사용자 요청으로 20개 채널(비탈릭 7·사토시 13)을 감시에서 제외해 사토시 27개+재생목록 / 비탈릭 26개가 됐다. 이후 새 채널은 채널 수가 적은 쪽에 5:5로 배정하며(현재 사토시 27·비탈릭 26이라 신규는 vitalik 우선), 단발 링크 요약·소규모 신규 채널도 vitalik 우선. 양쪽 모두 푸시 직전 git pull --rebase. 실행 시각을 00분/05분으로 엇갈려 동시 푸시 충돌·Pages 빌드 취소를 막는다. @satoshi는 담당 27개에 더해 내 재생목록 'AI 요약'(PLTWv3pgJUx9o) 감시를 함께 맡는다.",
   "vitalik": [
     {
       "name": "내일은 투자왕 - 김단테",
       "channelId": "UCKTMvIu9a4VGSrpWy-8bUrQ"
-    },
-    {
-      "name": "3년후 연구소",
-      "channelId": "UCytoDtGoxhSBDBs78yO0bkQ"
     },
     {
       "name": "face(east)",
@@ -75,10 +71,6 @@
       "channelId": "UCQlIPwduvaV6Tjt24IyDJbQ"
     },
     {
-      "name": "코인 니엘",
-      "channelId": "UCu7TdPmDF93U5CqfzxyRPCw"
-    },
-    {
       "name": "김봉찬의 비트코인 트레이딩룸",
       "channelId": "UCr6yFj3SEFo7MfElCIyfzbA"
     },
@@ -91,10 +83,6 @@
       "channelId": "UCOB62fKRT7b73X7tRxMuN2g"
     },
     {
-      "name": "PLUS TV (플러스 TV)",
-      "channelId": "UCuHUaZo43N9PgOCjs3Hg2Uw"
-    },
-    {
       "name": "버거형 TV [앞서가는 차트분석]",
       "channelId": "UC-s-nHpmwdybhYdKpH_ZPwA"
     },
@@ -103,20 +91,8 @@
       "channelId": "UCNOfObVwhc2hXSf98cQ_sBg"
     },
     {
-      "name": "와조스키",
-      "channelId": "UC5Mjj4LKlMtP_PXlIVYGxIQ"
-    },
-    {
       "name": "쭈압",
       "channelId": "UCDr5kUsNNcPUMaDCwHE4ntw"
-    },
-    {
-      "name": "기릿의 주식노트 Let's Get It",
-      "channelId": "UCw8pcmyPWGSik7bjJpeINlA"
-    },
-    {
-      "name": "파돌부부(파돌댁)",
-      "channelId": "UCWOafHzobgwdfTzegZK9ijQ"
     },
     {
       "name": "싱글파이어",
@@ -125,10 +101,6 @@
     {
       "name": "독거투자일지TV",
       "channelId": "UCAT4OjhTXaTJsfrE2uwzOig"
-    },
-    {
-      "name": "차트119 - 차닥터",
-      "channelId": "UC0wMFXHxN6Mxh0HQ79sbIhw"
     },
     {
       "name": "매일 실천하는 남자 - 매실남",
@@ -146,10 +118,6 @@
       "channelId": "UCBWHo1UKcRRf2X075Hg-zSQ"
     },
     {
-      "name": "RocketMen 로켓맨",
-      "channelId": "UC2ex3YhcKmnfvFsaWrj5nmg"
-    },
-    {
       "name": "T3chfeed - 테크피드 미국 주식 인사이트",
       "channelId": "UCH2sxkxg_vdJSK4KYRXNE0Q"
     },
@@ -162,28 +130,12 @@
       "channelId": "UCstq1xNCuEIR43dM3CMop3g"
     },
     {
-      "name": "너굴경제",
-      "channelId": "UCXD1p0ghcxXj8u4s5jYbGkw"
-    },
-    {
       "name": "노강팔",
       "channelId": "UCnPhcVu77PMvRUZT5QSWc9Q"
     },
     {
-      "name": "더리브스",
-      "channelId": "UCAHAS16V4ZlISjky24rbHGg"
-    },
-    {
-      "name": "디파이 농부 조선생 | Professor Jo",
-      "channelId": "UC7H3LGAlRWd3_fm5yOS_piw"
-    },
-    {
       "name": "만쥬",
       "channelId": "UCWiMB4iRTqDGu5BmtT3Ytcg"
-    },
-    {
-      "name": "머니코믹스 Money Comics",
-      "channelId": "UCJo6G1u0e_-wS-JQn3T-zEw"
     },
     {
       "name": "박주혁",
@@ -194,24 +146,12 @@
       "channelId": "UC6Tpm7h7xIfV8avjVWdGT9w"
     },
     {
-      "name": "비트슈아",
-      "channelId": "UCf64J3dPdVRT6OJf57m-uyw"
-    },
-    {
       "name": "설명왕_테이버",
       "channelId": "UCOio3vyYLWiKlHSYRKW-9UA"
     },
     {
-      "name": "소수몽키",
-      "channelId": "UCC3yfxS5qC6PCwDzetUuEWg"
-    },
-    {
       "name": "스트릿TV",
       "channelId": "UCBztIYIgMyDd0wBTP0meL5Q"
-    },
-    {
-      "name": "아이렌맨 : IREN을 사랑하는 남자",
-      "channelId": "UCU824BZrR5TNedpoAC4sygw"
     },
     {
       "name": "알상무",
@@ -234,10 +174,6 @@
       "channelId": "UCs1tghMpOg4ENKk26eteXLQ"
     },
     {
-      "name": "이슬 투자 인사이트",
-      "channelId": "UC-Z5QK_pXYliMHSrdBi50yQ"
-    },
-    {
       "name": "이힛차트",
       "channelId": "UC-unM7touB_ltVj3Vo-8p9A"
     },
@@ -250,20 +186,8 @@
       "channelId": "UCVk5CuxZm1Ohlw6JP5ySxhg"
     },
     {
-      "name": "존버전략실",
-      "channelId": "UCS5oGNuk_EsAYYOh4h-89Gw"
-    },
-    {
-      "name": "주독 - 주식독설가",
-      "channelId": "UC-8ZMX23sWwZ61HeIYU-tqQ"
-    },
-    {
       "name": "주식명사수 주명",
       "channelId": "UCAcesv8qLL5-4BLI6bhHKxg"
-    },
-    {
-      "name": "주식에 미친 사람들",
-      "channelId": "UCHEWCYP9MbA9RSUiMPvqK9A"
     },
     {
       "name": "창원개미TV",
@@ -292,10 +216,6 @@
     {
       "name": "코인덕 차트아지",
       "channelId": "UCydQdEuqyEl1zZb3bL-GI_w"
-    },
-    {
-      "name": "불장TV, 퍼즈 (ppause)",
-      "channelId": "UC2iTeBq1P151zPPuENMBq-g"
     },
     {
       "name": "30대 우영이의 일기",
