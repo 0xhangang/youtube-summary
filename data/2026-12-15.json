@@ -1,8 +1,35 @@
 {
   "date": "2026-12-15",
   "label": "2026년 12월 15일 화요일",
-  "updatedAt": "2026-12-15T14:07:23+09:00",
+  "updatedAt": "2026-12-15T16:05:02+09:00",
   "summaries": [
+    {
+      "id": "sySPamgEXrY",
+      "videoId": "sySPamgEXrY",
+      "url": "https://www.youtube.com/watch?v=sySPamgEXrY",
+      "channel": "웨돔의 비트코인",
+      "category": "stock",
+      "categoryLabel": "증시",
+      "title": "내가 미국 주식을 바라보는 관점 (0:58)",
+      "publishedAt": "2026-12-15T14:00:09+09:00",
+      "duration": 58,
+      "thumbnail": "https://i.ytimg.com/vi/sySPamgEXrY/hqdefault.jpg",
+      "addedAt": "2026-12-15T16:05:00+09:00",
+      "blocks": [
+        {
+          "type": "h",
+          "text": "미국 주식 장기 적립식 투자와 변화 대응 기업 선택"
+        },
+        {
+          "type": "p",
+          "text": "레버리지 없는 단일 종목 중에서는 내가 보기에 **테슬라**를 한국인이 가장 많이 들고 있는 것 같고, 차트상으로도 아래꼬리 자리까지 내려와 주면 사 볼 만한 구간이긴 합니다. 다만 내 개인적인 사견으로 **미국 주식**은 단기 트레이딩 대상이 아니라 전체 자산 포트폴리오 차원에서 자식에게 물려준다는 마음으로 10년 이상 보고 조금씩 **DCA(적립식 매수)** 해 나가는 자산에 가깝습니다."
+        },
+        {
+          "type": "p",
+          "text": "==특히 2024년부터 슬슬 나오던 **AI**가 어느새 우리 일상에 완전히 자리 잡았듯 기술 발전 속도가 워낙 빠른 시대인 만큼, 단일 종목을 고를 때도 변화에 빠르게 대응하는 기업을 선택하는 편이 좋습니다.=="
+        }
+      ]
+    },
     {
       "id": "eIcxL4V8Msc",
       "videoId": "eIcxL4V8Msc",
