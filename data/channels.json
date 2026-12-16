@@ -721,5 +721,15 @@
     "url": "https://www.youtube.com/channel/UC89C4CVYn1W8wzXp5Zvb68w",
     "avatar": "https://yt3.googleusercontent.com/8-Hhz1VT-bsX-ZFmDVMiILEX4puTK_Zh7Jk81oJ0NMNDChIPwbdqZXbmqCHoefoAmkFrafq1BxQ=s900-c-k-c0x00ffffff-no-rj",
     "watched": true
+  },
+  "동기부여학과": {
+    "url": "https://www.youtube.com/channel/UCRM1bQHuEB947iyaAhnkHQQ",
+    "avatar": "https://yt3.googleusercontent.com/KZfrKz81sMFCkyqSOhCmQQVvGYSHP-4HCB-9aFBsQJy5poiA-PXaZFW3imvrp-5K2WCRASg=s900-c-k-c0x00ffffff-no-rj",
+    "watched": false
+  },
+  "편집자P": {
+    "url": "https://www.youtube.com/channel/UC4PwAtNhPsuBYdavDJb4F0g",
+    "avatar": "https://yt3.googleusercontent.com/NhjT-nIAVyZXXgTu7CRKmPE6k_IXtvc2iJ2Z_cOcswM_Sl88zjYCVHqtO1Gd_ufqh3EWXMXg=s900-c-k-c0x00ffffff-no-rj",
+    "watched": false
   }
 }
