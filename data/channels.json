@@ -736,5 +736,10 @@
     "url": "https://www.youtube.com/channel/UCwn7npTiKRk-KOOIDtHqWXw",
     "avatar": "https://yt3.googleusercontent.com/fv9XKWqd3w5tUMAJXSm_PJcwMZwfBkwrj2m56CmSiUIrr6L5kMvHc0hNPEG6d4HQjF0geWEZ0Q=s900-c-k-c0x00ffffff-no-rj",
     "watched": true
+  },
+  "KBS 1라디오": {
+    "avatar": "https://yt3.googleusercontent.com/o2I0nj7czDzXLGzSLPAIoVRq46_IGMGor_qp-LuCWE-H0r91aQ9xLvZRc4ARkZZlS7wtqGgb=s900-c-k-c0x00ffffff-no-rj",
+    "url": "https://www.youtube.com/channel/UCMLJc_D3jgFcS_48G7i4V0A",
+    "watched": false
   }
 }
