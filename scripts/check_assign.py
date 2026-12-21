@@ -24,8 +24,11 @@ CHANNELS = os.path.join(ROOT, "data", "channels.json")
 ASSIGN = os.path.join(ROOT, "data", "radar_assign.json")
 FAILOVER = os.path.join(ROOT, "data", "failover.json")
 
-# channels.json 에 URL 이 없는 채널의 실제 채널 ID (notes.md 기준)
-FALLBACK_IDS = {"이힛차트": "UC-unM7touB_ltVj3Vo-8p9A"}
+# channels.json 에 URL 이 없거나 재생목록 URL(/playlist?list=...)뿐이라 채널 ID를 추출할 수 없는 채널의 실제 채널 ID (notes.md 기준)
+FALLBACK_IDS = {
+    "이힛차트": "UC-unM7touB_ltVj3Vo-8p9A",
+    "KB여의도5번출구 (환율똑톡)": "UCBWHo1UKcRRf2X075Hg-zSQ",
+}
 
 KST = timezone(timedelta(hours=9))
 RESET_HOUR = 4  # 일일 사용량 한도 리셋 시각 (RULES.md §6-5)
