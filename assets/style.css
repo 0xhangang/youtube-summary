@@ -1114,6 +1114,21 @@ button.btn.is-on {
 }
 .body-inner { max-width: var(--measure); margin: 0 auto; }
 
+/* 한 줄 요약(tldr) — 제목과 본문 사이, 박스·배경 없이 작은 회색 글씨와 얇은 구분선만 */
+.card-body .summary-tldr {
+  margin: 0 0 18px;
+  padding: 0 0 14px;
+  font-size: 14.5px;
+  line-height: 1.62;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--text-sub);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 78%, transparent);
+}
+.card-body .summary-tldr + .section-title { margin-top: 0; }
+
 .section-title,
 .card-body .section-title {
   display: flex;

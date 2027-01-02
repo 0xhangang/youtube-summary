@@ -2026,6 +2026,14 @@
     inner.className = 'body-inner';
     var keepNative = keepsNativeParagraphs(s);
 
+    /* 한 줄 요약(tldr) — 제목과 본문 사이에만, 있을 때만 담백하게 그린다 */
+    if (typeof s.tldr === 'string' && s.tldr.trim()) {
+      var tldrEl = document.createElement('p');
+      tldrEl.className = 'summary-tldr';
+      tldrEl.innerHTML = q ? highlightHtml(esc(s.tldr.trim()), q) : esc(s.tldr.trim());
+      inner.appendChild(tldrEl);
+    }
+
     (s.blocks || []).forEach(function (b) {
       if (!b) return;
       if (b.type === 'h') {

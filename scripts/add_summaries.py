@@ -46,6 +46,8 @@ summary 필드
       duration     영상 길이. 초(147) 또는 "2:27" / "1:12:22" 모두 받아 초로 저장한다.
       thumbnail    썸네일 주소. 비우면 https://i.ytimg.com/vi/{videoId}/hqdefault.jpg 를 채운다.
                    (화면은 maxresdefault → 넣은 주소 → mqdefault → hqdefault 순으로 시도한다)
+      tldr         한 줄 요약(제목과 본문 사이, 박스 없음). 선택 필드지만 새 요약은 채운다.
+                   비어 있으면 필드를 넣지 않는다(과거 글 호환 — 화면은 아무것도 안 그린다).
 
 동작
     - data/YYYY-MM-DD.json 에 요약을 뒤에 붙이고(같은 videoId는 건너뜀),
@@ -276,6 +278,9 @@ def normalize(item, date_str, stamp, replacing=False):
         s["duration"] = duration
     s["thumbnail"] = (item.get("thumbnail") or "").strip() or (DEFAULT_THUMB % vid)
     s["addedAt"] = item.get("addedAt") or stamp
+    tldr = _s(item.get("tldr"))
+    if tldr:
+        s["tldr"] = tldr
     for k in ("kind", "channelId"):
         if item.get(k):
             s[k] = item[k]
@@ -562,7 +567,8 @@ def write_share_page(s, date_str):
     ch = (s.get("channel") or "").strip()
     title_raw = (s.get("title") or "피클 유튜브 요약").strip()
     og_title = f"[{ch}] {title_raw}" if ch else title_raw
-    og_desc = f"피클 유튜브 요약 · {date_str}"
+    tldr = _s(s.get("tldr"))
+    og_desc = f"{tldr} · 피클 유튜브 요약" if tldr else f"피클 유튜브 요약 · {date_str}"
     og_img = f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"
     target = f"../?d={date_str}&v={vid}"
     doc = f"""<!DOCTYPE html>

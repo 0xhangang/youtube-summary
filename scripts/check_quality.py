@@ -34,6 +34,8 @@ ERROR (푸시 금지)
 WARN (판단용)
     - 3인칭 보고체 의심 — 요약자가 화자를 바깥에서 서술했는지 사람이 확인할 신호
     - channel이 data/channels.json 키에 없음(신규 채널일 수 있음)
+    - tldr(한 줄 요약) — 비었거나 너무 길면(90자 초과) 경고. 2027-01-02 이후 날짜 파일에서
+      tldr이 없어도 경고만 낸다. 어느 경우에도 ERROR가 아니라 푸시를 막지 않는다.
     - 2026-11-28T22:00 이전 적재분의 본문 300자 미만·문단 안 줄바꿈·본문 목록 기호
 
 이 스크립트는 JSON을 고치지 않는다. 읽기만 한다.
@@ -56,6 +58,10 @@ KST = dt.timezone(dt.timedelta(hours=9))
 NEW_FORMAT_FROM_DATE = "2026-12-01"
 # 옛 글 본문 경고(300자 미만·문단 안 줄바꿈·목록 기호)를 적용하는 기준점.
 LEGACY_BODY_BEFORE = dt.datetime(2026, 11, 28, 22, 0, tzinfo=KST)
+# 한 줄 요약(tldr) 도입일 — 이 날짜 이후 날짜 파일에서 tldr이 없으면 WARN.
+TLDR_FROM_DATE = "2027-01-02"
+TLDR_MAX_LEN = 90
+TLDR_MIN_LEN = 20
 
 BLOCK_TYPES = ("h", "p", "ul", "ol", "callout", "flow", "bars", "compare",
                "donut", "levels", "timeline", "stats", "table", "svg")
@@ -84,7 +90,7 @@ THIRD_PERSON_NOTE = ("※ 판단 기준: 요약자가 화자를 바깥에서 서
 ERROR_LABELS = ("블록 스키마", "빈 텍스트", "소제목 구조", "소제목 형식",
                 "마크업 짝", "날짜 중복", "분류", "addedAt")
 WARN_LABELS = ("3인칭 의심", "첫 소제목 전 도입 문단", "소제목 길이(권장)",
-               "옛 글 소제목/구조", "옛 글 본문", "채널 미등록")
+               "옛 글 소제목/구조", "옛 글 본문", "채널 미등록", "tldr")
 
 MAX_LIST = 10  # 항목별로 보여 줄 위반 건수 상한
 
@@ -179,6 +185,24 @@ def check_summary(rep, date_str, summary, in_new_scope, channel_keys, strict_fir
     added_raw = summary.get("addedAt")
     if not added_raw or not isinstance(added_raw, str) or not ADDED_AT.match(added_raw.strip()):
         rep.error("addedAt", where, "addedAt=%r (YYYY-MM-DDTHH:MM 형식이어야 함)" % (added_raw,))
+
+    # tldr(한 줄 요약) — 선택 필드, 문제는 모두 WARN(푸시를 막지 않는다)
+    if "tldr" in summary:
+        raw_tldr = summary.get("tldr")
+        tldr_txt = raw_tldr.strip() if isinstance(raw_tldr, str) else ""
+        if not tldr_txt:
+            rep.warn("tldr", where, "tldr이 비었음 — 값을 채우거나 필드를 빼야 한다")
+        else:
+            if len(tldr_txt) > TLDR_MAX_LEN:
+                rep.warn("tldr", where, "tldr %d자(%d자 초과): %r"
+                         % (len(tldr_txt), TLDR_MAX_LEN, tldr_txt[:50]))
+            if len(tldr_txt) < TLDR_MIN_LEN:
+                rep.warn("tldr", where, "tldr %d자(너무 짧음): %r"
+                         % (len(tldr_txt), tldr_txt[:50]))
+            if "\n" in tldr_txt:
+                rep.warn("tldr", where, "tldr에 줄바꿈 — 한 줄로 쓰는 필드")
+    elif date_str >= TLDR_FROM_DATE:
+        rep.warn("tldr", where, "tldr 없음 — %s 이후 새 요약은 tldr을 채운다" % TLDR_FROM_DATE)
 
     # 7) 분류
     cat = summary.get("category") or ""

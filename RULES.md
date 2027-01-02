@@ -4,7 +4,7 @@
 규칙이 바뀌면 양쪽 비서에게 길게 설명하지 말고 **이 파일 하나만 고칩니다.** 채널 담당 배정은 [`data/radar_assign.json`](data/radar_assign.json), 채널 원본 메타(아바타·URL·감시 여부)는 [`data/channels.json`](data/channels.json), 자동 백업(Failover) 상태는 [`data/failover.json`](data/failover.json)이 기준입니다.
 
 - 사이트: https://0xhangang.github.io/youtube-summary/
-- 최종 갱신: 2026-12-10
+- 최종 갱신: 2027-01-02
 - 구조: 빌드 없음 — `index.html` + `assets/` + `data/*.json` + `s/*.html` (`.nojekyll`)
 
 ---
@@ -51,6 +51,8 @@
 ### 2-3. 마크업·리듬 (17차 최종 확정)
 
 **구성 — 순수 줄글 중심.** 소제목(`h`)과 문단(`p`)만으로 쓴다. 박스(`callout`)·불릿 나열·인용구(`>`)·특수기호·시각화 도식을 새 요약에 넣지 않는다(구형 글은 §4-1대로 계속 그려진다). 표·타임스탬프 같은 인위적 요약틀도 쓰지 않는다. '핵심 요약' 박스는 뺀 상태이므로 다시 제안·추가하지 않는다.
+
+**한 줄 요약 (`tldr`) — 제목과 본문 사이, 박스 없는 데이터 필드.** 본문 안의 '핵심 요약' 박스 금지는 그대로이며, 대신 새 요약을 쓸 때는 데이터 필드 `tldr`을 **필수로** 넣는다. 화면에는 글을 열었을 때 제목과 본문 사이에 박스·배경 없이 작은 회색 글씨 한 줄과 얇은 구분선으로만 그려진다(목차/카드 목록에는 그리지 않는다). 영상의 핵심 결론·논지를 1문장, 공백 포함 약 45~90자 내외로 쓰되, 본문을 읽기 전 2초 만에 '읽을지 말지' 판단할 수 있게 담고 어그로·진행 멘트("그러면서 ~라고 합니다" 등)는 넣지 않는다. 과거 글은 `tldr`이 없어도 그대로 두며 화면에 아무것도 그리지 않는다(과거 글 소급 작성 금지).
 
 **소제목 (`h`) — 명사형 핵심 구절.**
 
@@ -144,7 +146,7 @@
   git add -A && git commit -m "요약 추가: YYYY-MM-DD (N편)" && git push
   ```
 
-- 스키마: 요약 객체는 `videoId`·`title`·`channel`·`category`·`categoryLabel`·`addedAt`·`blocks`를 갖추고, 선택 필드 `publishedAt`·`duration`·`thumbnail`·`kind`·`url`·`channelId`를 채운다.
+- 스키마: 요약 객체는 `videoId`·`title`·`channel`·`category`·`categoryLabel`·`addedAt`·`blocks`를 갖추고, 선택 필드 `publishedAt`·`duration`·`thumbnail`·`kind`·`url`·`channelId`·`tldr`를 채운다. `tldr`은 §2-3의 한 줄 요약(제목과 본문 사이, 박스 없음)으로 2027-01-02 이후 새 요약은 필수이고 과거 글은 없어도 된다. `add_summaries.py`는 `tldr`을 그대로 보존하고, 정적 공유 페이지(`s/{videoId}.html`)의 `og:description`에도 `tldr`을 반영한다.
   `blocks`는 새 요약에서 `type`이 `h`(소제목)·`p`(문단) 두 종류만 쓴다(§2-3). 본문 텍스트의 `**굵게**`는 배경 없는 `<strong>`으로, `==형광펜==`은 45% 하프 `<mark class="hl-half">`로 변환된다. `**` 안에 `==`를, `==` 안에 `**`를 넣어도 둘 다 살아 나오고, 형광펜 문장은 긴 문단을 나눌 때 짝이 깨지지 않는다.
 - **기존 글 호환(렌더러 유지):** 예전 글의 `ul`(불릿)·`callout`(강조 상자)과 시각화 블록(`flow`·`bars`·`compare`·`donut`·`levels`·`timeline`·`stats`·`table`·`svg`)은 `app.js`가 계속 그린다. 새 요약에는 넣지 않는다 — 쓰지 않는 형식은 참고만 남긴다(`tone`은 `accent|red|blue|amber|green|violet`, `svg`는 삽입 전 `DOMParser`로 `<script>`·`foreignObject`·`on*`·`javascript:`·`data:` URL·외부 `href`를 걷어내고 `viewBox`를 반드시 넣으며 색은 CSS 변수로 라이트/다크를 함께 맞춘다).
 - **문단 경계 렌더:** 16차 표준 글(레거시 블록 없이 `h`·`p`만이고 `==형광펜==`을 쓴 글, 또는 2026-11-28 22:00 KST 이후 적재분)은 `app.js`가 저장된 문단 경계를 그대로 그린다. 구형 글만 `splitParagraph()`로 문장 단위 자동 분할한다. 그래서 §2-3의 2~3문장 호흡으로 끊어 저장하면 화면 문단이 그대로 유지된다.
